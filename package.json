@@ -1,6 +1,6 @@
 {
   "name": "user-management",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "private": true,
   "description": "Small description for user-management goes here",
   "repository": "",
@@ -88,5 +88,9 @@
   },
   "ember": {
     "edition": "octane"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5"
   }
 }
