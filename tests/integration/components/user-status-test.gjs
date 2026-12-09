@@ -6,25 +6,14 @@ import UserStatus from 'user-management/components/user-status';
 module('Integration | Component | user-status', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('it renders', async function (assert) {
-    // Updating values is achieved using autotracking, just like in app code. For example:
-    // class State { @tracked myProperty = 0; }; const state = new State();
-    // and update using state.myProperty = 1; await rerender();
-    // Handle any actions with function myAction(val) { ... };
+  test('it uses the shared status badge and localized label', async function (assert) {
+    const locale = this.owner.lookup('service:locale');
+    await locale.initialize();
+    await locale.setLocale('en-us');
 
-    await render(<template><UserStatus /></template>);
+    await render(<template><UserStatus @status="active" /></template>);
 
-    assert.dom().hasText('');
-
-    // Template block usage:
-    await render(
-      <template>
-        <UserStatus>
-          template block text
-        </UserStatus>
-      </template>,
-    );
-
-    assert.dom().hasText('template block text');
+    assert.dom('span').hasText('Active');
+    assert.dom('span').hasClass('text-status-success');
   });
 });

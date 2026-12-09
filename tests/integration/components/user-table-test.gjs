@@ -6,25 +6,17 @@ import UserTable from 'user-management/components/user-table';
 module('Integration | Component | user-table', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('it renders', async function (assert) {
-    // Updating values is achieved using autotracking, just like in app code. For example:
-    // class State { @tracked myProperty = 0; }; const state = new State();
-    // and update using state.myProperty = 1; await rerender();
-    // Handle any actions with function myAction(val) { ... };
+  test('it renders the repository users and a captioned table', async function (assert) {
+    const locale = this.owner.lookup('service:locale');
+    const userRepository = this.owner.lookup('service:user-repository');
+    await locale.initialize();
+    await locale.setLocale('en-us');
 
-    await render(<template><UserTable /></template>);
+    this.set('users', userRepository.list());
 
-    assert.dom().hasText('');
+    await render(<template><UserTable @users={{this.users}} /></template>);
 
-    // Template block usage:
-    await render(
-      <template>
-        <UserTable>
-          template block text
-        </UserTable>
-      </template>,
-    );
-
-    assert.dom().hasText('template block text');
+    assert.dom('caption').hasText('Users and their account details');
+    assert.dom('tbody tr').exists({ count: 4 });
   });
 });

@@ -6,65 +6,67 @@ export default class UiButton extends Component {
     const {
       variant = 'primary',
       size = 'md',
-      disabled = false,
-      loading = false,
       fullWidth = false,
       class: customClass,
     } = this.args;
 
     const base =
-      'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none';
+      'inline-flex items-center justify-center gap-space-2 whitespace-nowrap rounded-control font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus disabled:pointer-events-none disabled:opacity-50';
 
     const variants = {
       primary:
-        'bg-blue-600 text-white focus:ring-blue-500 hover:bg-blue-500 active:bg-blue-700',
+        'bg-action-primary text-on-action hover:bg-action-primary-hover active:bg-action-primary-active',
       secondary:
-        'bg-slate-800 text-white focus:ring-slate-600 hover:bg-slate-700 active:bg-slate-900',
+        'bg-surface-elevated text-text-primary hover:bg-border-interactive',
       outline:
-        'border border-slate-700 bg-transparent text-slate-300 focus:ring-blue-500 hover:bg-slate-800 hover:border-slate-600',
+        'border border-border-interactive bg-transparent text-text-secondary hover:bg-surface-elevated',
       ghost:
-        'bg-transparent text-slate-400 focus:ring-blue-500 hover:bg-slate-800 hover:text-white',
+        'bg-transparent text-text-secondary hover:bg-surface-elevated hover:text-text-primary',
       danger:
-        'bg-red-600 text-white focus:ring-red-500 hover:bg-red-500 active:bg-red-700',
+        'bg-status-danger text-background hover:brightness-110 active:brightness-95',
     };
 
     const sizes = {
-      sm: 'px-3 py-1.5 text-xs',
-      md: 'px-4 py-2 text-sm',
-      lg: 'px-6 py-3 text-base',
+      sm: 'px-space-3 py-space-2 text-label',
+      md: 'px-space-4 py-space-2 text-body-sm',
+      lg: 'px-space-6 py-space-3 text-body',
     };
 
     return [
       base,
-      variants[variant] || variants.primary,
-      sizes[size] || sizes.md,
+      variants[variant] ?? variants.primary,
+      sizes[size] ?? sizes.md,
       fullWidth ? 'w-full' : '',
-      disabled ? 'disabled' : '',
-      loading ? 'opacity-75 cursor-not-allowed' : '',
-      customClass || '',
+      customClass ?? '',
     ]
       .filter(Boolean)
       .join(' ');
   }
 
-  get iconClasses() {
-    return 'flex-shrink-0';
+  get buttonType() {
+    return this.args.type ?? 'button';
+  }
+
+  get isDisabled() {
+    return Boolean(this.args.disabled || this.args.loading);
   }
 
   @action
   handleClick(event) {
-    if (this.args.disabled || this.args.loading) {
+    if (this.isDisabled) {
       return;
     }
+
     this.args.onClick?.(event);
   }
 
   <template>
     <button
-      type="{{@type}}"
+      type={{this.buttonType}}
       class={{this.classes}}
-      disabled={{@disabled}}
+      disabled={{this.isDisabled}}
       aria-label={{@ariaLabel}}
+      aria-busy={{if @loading "true"}}
       {{on "click" this.handleClick}}
     >
       {{#if @loading}}
@@ -78,19 +80,20 @@ export default class UiButton extends Component {
           stroke-linecap="round"
           stroke-linejoin="round"
           class="flex-shrink-0 animate-spin text-current"
+          aria-hidden="true"
         >
-          <circle cx="12" cy="12" r="10" />
+          <path d="M12 2a10 10 0 0 0-10 10" />
         </svg>
       {{/if}}
 
       {{#if @icon}}
-        <span class={{this.iconClasses}}>{{@icon}}</span>
+        <span class="flex-shrink-0">{{@icon}}</span>
       {{/if}}
 
-      {{@yield}}
+      {{yield}}
 
       {{#if @trailingIcon}}
-        <span class={{this.iconClasses}}>{{@trailingIcon}}</span>
+        <span class="flex-shrink-0">{{@trailingIcon}}</span>
       {{/if}}
     </button>
   </template>

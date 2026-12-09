@@ -15,6 +15,8 @@ export default {
     view: 'View',
     yes: 'Yes',
     no: 'No',
+    selectLanguage: 'Select language',
+    footer: 'User Management · Built with Ember.js © {year}',
   },
 
   home: {
@@ -43,7 +45,12 @@ export default {
     totalUsers: 'Total Users',
     activeUsers: 'Active Users',
     inactiveUsers: 'Inactive Users',
+    search: 'Search users',
     allUsers: 'All Users',
+    tableCaption: 'Users and their account details',
+    listDescription: 'A list of all users in your workspace.',
+    showing: 'Showing {count} of {total} users',
+    viewUser: 'View {name}',
     addUser: 'Add User',
     editUser: 'Edit User',
     deleteUser: 'Delete User',
@@ -57,6 +64,7 @@ export default {
     active: 'Active',
     inactive: 'Inactive',
     pending: 'Pending',
+    unknownStatus: 'Unknown',
     searchPlaceholder: 'Search users...',
     pagination: {
       previous: 'Previous',
@@ -74,6 +82,17 @@ export default {
       deleted: 'User deleted successfully.',
     },
     count: '{count, plural, =0 {No users} one {# user} other {# users}}',
+    statistics: {
+      totalCaption: 'All registered users',
+      activeCaption: 'Currently active',
+      inactiveCaption: 'Currently inactive',
+    },
+    roles: {
+      admin: 'Admin',
+      editor: 'Editor',
+      user: 'User',
+      unknown: 'Unknown',
+    },
   },
 
   auth: {

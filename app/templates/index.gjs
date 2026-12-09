@@ -9,7 +9,7 @@ import { t } from 'ember-intl';
 
   <AppHeader />
 
-  <main class="flex flex-1 items-center justify-center px-6">
+  <main class="flex flex-1 items-center justify-center px-6 my-6 min-h-[80svh]">
     <section class="w-full max-w-3xl text-center">
       <div
         class="mb-6 inline-flex rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-2 text-xs font-medium text-blue-400"

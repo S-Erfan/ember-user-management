@@ -4,32 +4,30 @@ export default class UiBadge extends Component {
   get classes() {
     const { variant = 'neutral', size = 'md', class: customClass } = this.args;
 
-    const base = 'inline-flex items-center rounded-full border px-2 py-0.5 font-semibold transition-colors';
+    const base = 'inline-flex items-center rounded-full border font-semibold';
 
     const variants = {
       success:
-        'border-emerald-500/20 bg-emerald-500/10 text-emerald-400',
+        'border-status-success/20 bg-status-success/10 text-status-success',
       warning:
-        'border-amber-500/20 bg-amber-500/10 text-amber-400',
-      danger:
-        'border-red-500/20 bg-red-500/10 text-red-400',
-      info:
-        'border-blue-500/20 bg-blue-500/10 text-blue-400',
+        'border-status-warning/20 bg-status-warning/10 text-status-warning',
+      danger: 'border-status-danger/20 bg-status-danger/10 text-status-danger',
+      info: 'border-status-info/20 bg-status-info/10 text-status-info',
       neutral:
-        'border-slate-700 bg-transparent text-slate-400',
+        'border-border-interactive bg-surface-elevated text-text-secondary',
     };
 
     const sizes = {
-      sm: 'text-xs px-1.5 py-0',
-      md: 'text-xs px-2 py-0.5',
-      lg: 'text-sm px-2.5 py-1',
+      sm: 'px-space-2 py-space-1 text-label',
+      md: 'px-space-2 py-space-1 text-label',
+      lg: 'px-space-3 py-space-1 text-body-sm',
     };
 
     return [
       base,
-      variants[variant] || variants.neutral,
-      sizes[size] || sizes.md,
-      customClass || '',
+      variants[variant] ?? variants.neutral,
+      sizes[size] ?? sizes.md,
+      customClass ?? '',
     ]
       .filter(Boolean)
       .join(' ');
@@ -37,7 +35,7 @@ export default class UiBadge extends Component {
 
   <template>
     <span class={{this.classes}} aria-label={{@ariaLabel}}>
-      {{@yield}}
+      {{yield}}
     </span>
   </template>
 }

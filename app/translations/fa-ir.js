@@ -15,6 +15,8 @@ export default {
     view: 'مشاهده',
     yes: 'بله',
     no: 'خیر',
+    selectLanguage: 'انتخاب زبان',
+    footer: 'مدیریت کاربران · ساخته‌شده با Ember.js © {year}',
   },
 
   home: {
@@ -43,7 +45,12 @@ export default {
     totalUsers: 'تعداد کل کاربران',
     activeUsers: 'کاربران فعال',
     inactiveUsers: 'کاربران غیرفعال',
+    search: 'جستجوی کاربران',
     allUsers: 'همه کاربران',
+    tableCaption: 'کاربران و اطلاعات حساب آن‌ها',
+    listDescription: 'فهرست همه کاربران فضای کاری شما.',
+    showing: 'نمایش {count} از {total} کاربر',
+    viewUser: 'مشاهده {name}',
     addUser: 'افزودن کاربر',
     editUser: 'ویرایش کاربر',
     deleteUser: 'حذف کاربر',
@@ -57,6 +64,7 @@ export default {
     active: 'فعال',
     inactive: 'غیرفعال',
     pending: 'در انتظار',
+    unknownStatus: 'نامشخص',
     searchPlaceholder: 'جستجوی کاربران...',
     pagination: {
       previous: 'قبلی',
@@ -75,6 +83,17 @@ export default {
     },
     count:
       '{count, plural, =0 {هیچ کاربری وجود ندارد} one {# کاربر} other {# کاربر}}',
+    statistics: {
+      totalCaption: 'همه کاربران ثبت‌شده',
+      activeCaption: 'کاربران فعال',
+      inactiveCaption: 'کاربران غیرفعال',
+    },
+    roles: {
+      admin: 'مدیر',
+      editor: 'ویرایشگر',
+      user: 'کاربر',
+      unknown: 'نامشخص',
+    },
   },
 
   auth: {
