@@ -6,25 +6,32 @@ import UserRow from 'user-management/components/user-row';
 module('Integration | Component | user-row', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('it renders', async function (assert) {
-    // Updating values is achieved using autotracking, just like in app code. For example:
-    // class State { @tracked myProperty = 0; }; const state = new State();
-    // and update using state.myProperty = 1; await rerender();
-    // Handle any actions with function myAction(val) { ... };
+  test('it displays a user and gives its action an accessible name', async function (assert) {
+    const locale = this.owner.lookup('service:locale');
+    await locale.initialize();
+    await locale.setLocale('en-us');
 
-    await render(<template><UserRow /></template>);
+    this.set('user', {
+      firstName: 'Alex',
+      lastName: 'Morgan',
+      email: 'alex@example.com',
+      role: 'admin',
+      status: 'active',
+    });
 
-    assert.dom().hasText('');
-
-    // Template block usage:
     await render(
       <template>
-        <UserRow>
-          template block text
-        </UserRow>
+        <table>
+          <tbody>
+            <UserRow @user={{this.user}} />
+          </tbody>
+        </table>
       </template>,
     );
 
-    assert.dom().hasText('template block text');
+    assert
+      .dom('tbody tr')
+      .hasText('Alex Morgan alex@example.com Admin Active View');
+    assert.dom('tbody button').hasAttribute('aria-label', 'View Alex Morgan');
   });
 });

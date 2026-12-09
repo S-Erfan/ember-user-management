@@ -6,25 +6,16 @@ import UserCard from 'user-management/components/user-card';
 module('Integration | Component | user-card', function (hooks) {
   setupRenderingTest(hooks);
 
-  test('it renders', async function (assert) {
-    // Updating values is achieved using autotracking, just like in app code. For example:
-    // class State { @tracked myProperty = 0; }; const state = new State();
-    // and update using state.myProperty = 1; await rerender();
-    // Handle any actions with function myAction(val) { ... };
+  test('it displays the supplied user details', async function (assert) {
+    this.set('user', {
+      firstName: 'Alex',
+      lastName: 'Morgan',
+      email: 'alex@example.com',
+    });
 
-    await render(<template><UserCard /></template>);
+    await render(<template><UserCard @user={{this.user}} /></template>);
 
-    assert.dom().hasText('');
-
-    // Template block usage:
-    await render(
-      <template>
-        <UserCard>
-          template block text
-        </UserCard>
-      </template>,
-    );
-
-    assert.dom().hasText('template block text');
+    assert.dom('h2').hasText('Alex Morgan');
+    assert.dom('p').hasText('alex@example.com');
   });
 });

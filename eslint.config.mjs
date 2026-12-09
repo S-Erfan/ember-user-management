@@ -56,6 +56,13 @@ export default defineConfig([
       parserOptions: esmParserOptions,
       globals: {
         ...globals.browser,
+        // Ember template helpers
+        on: 'readonly',
+        fn: 'readonly',
+        // ember-intl translation helper
+        t: 'readonly',
+        // Ember template concatenation helper
+        concat: 'readonly',
       },
     },
   },
